@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo VIP | Aflora Woman's Life</title>
+<meta name="claude:search" content="Modelo de landing page de Grupo VIP para uma academia feminina em pré-inauguração. A visitante assiste a um vídeo vertical, vê os diferenciais do espaço em um carrossel e clica para entrar no grupo do WhatsApp. Visual claro e clean em tom creme, com títulos serifados e destaques em verde oliva.">
+<meta name="theme-color" content="#f6f1ec">
+<meta name="description" content="Entre no Grupo VIP da Aflora Woman's Life: academia só para mulheres no Condomínio Mansões Entre Lagos, com pilates e cafeteria. Condição de fundadora em primeira mão.">
+<meta property="og:title" content="Grupo VIP | Aflora Woman's Life">
+<meta property="og:description" content="Condição de fundadora em primeira mão, bastidores da obra e novidades da Aflora.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/capa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #f6f1ec;
+    --verde: #5e6428;
+    --verde-escuro: #474c1d;
+    --tinta: #2c3122;
+    --creme: #f6f1ec;
+    --dourado: #5e6428;
+    --texto-suave: #6a6a5c;
+    --linha: rgba(70, 76, 40, .16);
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Montserrat", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    background: var(--fundo);
+    background-image:
+      radial-gradient(ellipse at 50% -10%, #ffffff 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+    color: var(--tinta);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, video { display: block; max-width: 100%; height: auto; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Botão */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--verde); color: var(--creme);
+    font-family: var(--sans); font-weight: 600; font-size: 15px;
+    letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+    padding: 20px 36px; border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(71,76,29,.22);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); background: var(--verde-escuro); box-shadow: 0 14px 36px rgba(71,76,29,.32); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .micro { margin-top: 14px; font-size: 13px; color: var(--texto-suave); letter-spacing: .02em; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 12px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--dourado);
+  }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 34px; height: 1px; background: var(--dourado); opacity: .6; }
+
+  h1, h2 { color: var(--verde-escuro); font-family: var(--serif); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; }
+  h1 { font-size: clamp(28px, 7.8vw, 56px); text-wrap: balance; }
+  h2 { font-size: clamp(29px, 7.4vw, 48px); }
+
+  /* Hero (mobile primeiro: título → vídeo → texto e botão) */
+  .hero { padding: 14px 0 56px; text-align: center; }
+  .logo { width: 150px; margin: 0 auto 14px; display: block; }
+  .hero-grid { display: grid; gap: 20px; align-items: center; }
+  .hero h1 { margin-top: 10px; }
+  .hero .sub {
+    font-family: var(--serif); font-size: clamp(20px, 5.4vw, 30px); line-height: 1.2;
+    margin-top: 12px; padding-top: 12px; position: relative;
+  }
+  .hero .sub::before {
+    content: ""; position: absolute; top: 0; left: 50%; width: 44px; height: 1px;
+    background: var(--dourado); opacity: .6; transform: translateX(-50%);
+  }
+  .hero-cta { display: flex; flex-direction: column; align-items: center; }
+  .hero p.lead { order: 3; font-size: 16px; color: var(--texto-suave); max-width: 520px; margin: 24px auto 0; }
+  .hero-cta .btn { width: 100%; max-width: 400px; }
+
+  .video-box {
+    position: relative; width: 100%; margin: 0 auto;
+    max-width: min(100%, 320px, max(190px, calc((100svh - 410px) * .5625)));
+    aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden;
+    background: #000 url("assets/capa.jpg") center / cover;
+    box-shadow: 0 24px 50px rgba(0,0,0,.4);
+    outline: 1px solid var(--linha); outline-offset: 6px;
+  }
+  .video-box video { width: 100%; height: 100%; object-fit: cover; }
+  .video-box.tocando .play { display: none; }
+  .play {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    gap: 14px; padding-bottom: 34px; border: 0; cursor: pointer; color: #f6f1ec;
+    background: linear-gradient(to top, rgba(20,26,17,.85) 0%, rgba(20,26,17,0) 55%);
+    font-family: var(--sans); font-size: 13px; letter-spacing: .2em; text-transform: uppercase;
+  }
+  .play span.circle {
+    width: 74px; height: 74px; border-radius: 50%; background: #f6f1ec;
+    display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    transition: transform .2s;
+  }
+  .play:hover span.circle { transform: scale(1.06); }
+  .play svg { width: 26px; height: 26px; margin-left: 4px; fill: var(--verde-escuro); }
+
+  /* Benefícios */
+  section { padding: 56px 0; }
+  .sec-head { text-align: center; max-width: 640px; margin: 0 auto 30px; }
+  .sec-head h2 { margin-top: 14px; }
+  .sec-head p { margin-top: 12px; color: var(--texto-suave); font-size: 15px; }
+  .beneficios { background: rgba(94,100,40,.06); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+  .cards { display: grid; gap: 12px; }
+  .card {
+    display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline;
+    padding: 22px 20px; border: 1px solid var(--linha); border-radius: 16px;
+    background: #fff; text-align: left;
+  }
+  .card .num { font-family: var(--serif); font-style: italic; font-size: 28px; color: var(--dourado); line-height: 1; grid-row: span 2; }
+  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
+  .card p { color: var(--texto-suave); font-size: 14.5px; }
+
+  /* Diferenciais (carrossel) */
+  .carrossel { position: relative; }
+  .trilho {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 4px 20px 10px; margin: 0 -20px; scrollbar-width: none;
+    scroll-padding: 0 20px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .trilho::-webkit-scrollbar { display: none; }
+  .caso {
+    flex: 0 0 78%; scroll-snap-align: center;
+    border-radius: 18px; overflow: hidden; background: #fff;
+    border: 1px solid var(--linha);
+  }
+  .caso img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .caso .info { padding: 16px 18px 20px; text-align: center; }
+  .caso h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.2; }
+  .arraste { display: block; text-align: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dourado); margin-bottom: 14px; }
+  .caso .kg {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-top: 10px; font-size: 15px; color: var(--texto-suave);
+  }
+  .caso .kg::before, .caso .kg::after { content: ""; width: 22px; height: 1px; background: var(--linha); }
+  .caso .kg strong { color: var(--verde); font-weight: 600; }
+  .controles { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
+  .seta {
+    width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--linha);
+    background: transparent; color: var(--verde); cursor: pointer; display: grid; place-items: center;
+    transition: background .2s;
+  }
+  .seta:hover { background: rgba(94,100,40,.08); }
+  .seta svg { width: 18px; height: 18px; }
+  .pontos { display: flex; gap: 8px; }
+  .pontos button { width: 8px; height: 8px; border-radius: 99px; border: 0; background: var(--linha); cursor: pointer; transition: all .25s; padding: 0; }
+  .pontos button.ativo { width: 26px; background: var(--dourado); }
+  .aviso { text-align: center; font-size: 12px; color: var(--texto-suave); opacity: .8; margin-top: 22px; }
+  .casos .cta-meio { text-align: center; margin-top: 30px; }
+  .cta-meio .btn, .final .btn { width: 100%; max-width: 400px; }
+
+  /* CTA final */
+  .final { text-align: center; padding: 40px 0 64px; }
+  .final .box {
+    max-width: 760px; margin: 0 auto; padding: 40px 20px;
+    border: 1px solid var(--linha); border-radius: 28px;
+    background: radial-gradient(ellipse at top, rgba(94,100,40,.10), transparent 70%), #fff;
+  }
+  .final h2 { margin: 14px 0 14px; }
+  .final p { color: var(--texto-suave); max-width: 520px; margin: 0 auto 26px; font-size: 15px; }
+
+  footer { border-top: 1px solid var(--linha); padding: 32px 0 calc(100px + env(safe-area-inset-bottom)); text-align: center; font-size: 12px; color: var(--texto-suave); }
+  footer .logo { width: 160px; margin: 0 auto 16px; }
+  footer p + p { margin-top: 8px; }
+
+  /* Barra fixa no celular */
+  .barra {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(246,241,236,.94); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--linha);
+    transform: translateY(110%); transition: transform .3s ease;
+  }
+  .barra.visivel { transform: none; }
+  .barra .btn { width: 100%; padding: 16px 20px; font-size: 14px; }
+
+  .revelar { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .revelar.visto { opacity: 1; transform: none; }
+
+  @media (min-width: 600px) {
+    .caso { flex-basis: 340px; }
+    .video-box { max-width: 340px; }
+  }
+  @media (min-width: 860px) {
+    section { padding: 80px 0; }
+    .sec-head { margin-bottom: 44px; }
+    .hero { padding: 40px 0 100px; }
+    .hero .logo { width: 230px; margin-bottom: 44px; }
+    .hero-grid {
+      grid-template-columns: 1.15fr .85fr; grid-template-areas: "titulo video" "cta video";
+      text-align: left; column-gap: 64px; row-gap: 24px; align-items: end;
+    }
+    .hero-titulo { grid-area: titulo; }
+    .hero-cta { grid-area: cta; align-self: start; }
+    .video-box { grid-area: video; max-width: 380px; margin-right: 0; }
+    .hero h1 { margin-top: 22px; }
+    .hero .eyebrow::before { display: none; }
+    .hero .sub::before { left: 0; transform: none; }
+    .hero-cta { align-items: flex-start; }
+    .hero p.lead { order: 0; margin: 0 0 34px; font-size: 18px; }
+    .hero-cta .btn, .cta-meio .btn, .final .btn { width: auto; }
+    .cards { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { display: block; padding: 34px 28px; }
+    .card .num { font-size: 34px; }
+    .card h3 { font-size: 25px; margin: 18px 0 10px; }
+    .card p { font-size: 15px; }
+    .caso { flex-basis: 340px; }
+    .arraste { display: none; }
+    .final { padding: 90px 0 110px; }
+    .final .box { padding: 56px 28px; }
+    .barra { display: none; }
+    footer { padding-bottom: 40px; }
+  }
+  @media (max-width: 420px) {
+    .btn { padding: 18px 26px; font-size: 14px; letter-spacing: .1em; }
+    .eyebrow { gap: 10px; letter-spacing: .2em; font-size: 11px; white-space: nowrap; }
+    .eyebrow::before, .eyebrow::after { width: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .revelar { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<!-- Meta Pixel: coloque o ID em PIXEL_ID -->
+<script>
+var PIXEL_ID = "";
+if (PIXEL_ID) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', PIXEL_ID); fbq('track', 'PageView');
+}
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/logo.png" alt="Aflora Woman's Life" width="651" height="328">
+    <div class="hero-grid">
+      <div class="hero-titulo">
+        <span class="eyebrow">Grupo VIP · Gratuito</span>
+        <h1>Cansada de treinar em academia lotada, sem se sentir à vontade?</h1>
+        <p class="sub">A Aflora foi feita para você.</p>
+      </div>
+
+      <div class="video-box" id="videoBox">
+        <video id="video" src="assets/video.mp4" poster="assets/capa.jpg" playsinline preload="none"></video>
+        <button class="play" id="play" aria-label="Assistir ao vídeo da Aflora">
+          <span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          Assista ao convite
+        </button>
+      </div>
+
+      <div class="hero-cta">
+        <p class="lead">Musculação, pilates, beleza e cafeteria em um só lugar, só para mulheres e com profissionais mulheres, no principal comércio do Condomínio Mansões Entre Lagos. No Grupo VIP você acompanha a obra de perto e recebe, em primeira mão, a condição exclusiva de fundadora da pré-venda.</p>
+        <a class="btn js-grupo" href="/entrar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+          Quero entrar no grupo
+        </a>
+        <p class="micro">Entrada gratuita · Você pode sair quando quiser</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="casos">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="eyebrow">Muito mais que uma academia</span>
+      <h2>Treino, cuidado e conversa no mesmo lugar.</h2>
+      <p>Chega de academia de rede lotada, fila nos aparelhos e olhares desconfortáveis. A Aflora foi pensada do zero para a rotina da mulher.</p>
+    </div>
+
+    <div class="carrossel revelar">
+      <span class="arraste">Arraste para o lado →</span>
+      <div class="trilho" id="trilho"></div>
+
+      <div class="controles">
+        <button class="seta" id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="pontos" id="pontos"></div>
+        <button class="seta" id="prox" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <p class="aviso">Imagens do Instagram @aflorawomanslife. Fotos do espaço em breve no grupo.</p>
+
+    <div class="cta-meio">
+      <a class="btn js-grupo" href="/entrar" target="_blank" rel="noopener">Quero fazer parte</a>
+    </div>
+  </div>
+</section>
+
+<section class="beneficios">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="eyebrow">Dentro do grupo</span>
+      <h2>O que você recebe ao entrar</h2>
+    </div>
+    <div class="cards">
+      <div class="card revelar">
+        <div class="num">01</div>
+        <h3>Condição de fundadora</h3>
+        <p>Quem está no grupo fica sabendo antes de todo mundo da condição exclusiva da pré-venda, com vagas limitadas.</p>
+      </div>
+      <div class="card revelar">
+        <div class="num">02</div>
+        <h3>Bastidores da obra</h3>
+        <p>Acompanhe a Aflora ganhando forma: os ambientes, os equipamentos chegando e cada detalhe pensado para você.</p>
+      </div>
+      <div class="card revelar">
+        <div class="num">03</div>
+        <h3>Você participa</h3>
+        <p>Enquetes para escolher detalhes do espaço, novidades em primeira mão e convites para os eventos de inauguração.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="box revelar">
+      <span class="eyebrow">Pré-venda exclusiva</span>
+      <h2>Quem está no grupo garante primeiro.</h2>
+      <p>A condição de fundadora vai ser liberada primeiro para o Grupo VIP, e as vagas são limitadas. Entre agora para não perder.</p>
+      <a class="btn js-grupo" href="/entrar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+        Entrar no grupo agora
+      </a>
+      <p class="micro">Gratuito · Leva menos de 1 minuto</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="assets/logo.png" alt="Aflora Woman's Life" width="651" height="328">
+    <p>Aflora Woman's Life · Condomínio Mansões Entre Lagos, DF</p>
+    
+  </div>
+</footer>
+
+<div class="barra" id="barra">
+  <a class="btn js-grupo" href="/entrar" target="_blank" rel="noopener">Quero entrar no grupo</a>
+</div>
+
+<script>
+{
+  // Diferenciais do carrossel
+  const itens = [
+    ["assets/ig-a0.jpg", "Musculação feita para mulheres", "Musculação"],
+    ["assets/ig-a1.jpg", "Pilates e movimento no mesmo lugar", "Pilates"],
+    ["assets/ig-d1.jpg", "Profissionais mulheres que entendem você", "Equipe feminina"],
+    ["assets/ig-b0.jpg", "Sem pressa, sem julgamento, no seu ritmo", "Ambiente acolhedor"],
+    ["assets/ig-b1.jpg", "Treinar, conversar e se cuidar", "Cafeteria própria"],
+    ["assets/ig-c0.jpg", "O mimo merecido depois do treino", "Chocolates especiais"],
+    ["assets/ig-c1.jpg", "Beleza e autocuidado", "Beleza"],
+    ["assets/ig-d0.jpg", "Motivar e ser motivada pelas amigas", "Network entre mulheres"]
+  ];
+  const trilho = document.getElementById("trilho");
+  trilho.innerHTML = itens.map(i => `<article class="caso"><img src="assets/${i[0]}" alt="${i[1]}" width="560" height="700" loading="lazy"><div class="info"><h3>${i[1]}</h3><div class="kg"><span><strong>${i[2]}</strong></span></div></div></article>`).join("");
+
+  // Link do grupo do WhatsApp (em cada botão .js-grupo)
+  document.querySelectorAll(".js-grupo").forEach(a => a.addEventListener("click", () => { if (typeof fbq === "function") fbq("track", "Lead"); }));
+
+  // Vídeo (placeholder)
+  const video = document.getElementById("video");
+  const box = document.getElementById("videoBox");
+  document.getElementById("play").addEventListener("click", () => {
+    box.classList.add("tocando"); video.controls = true; video.play().catch(() => {});
+  });
+  video.addEventListener("ended", () => { box.classList.remove("tocando"); video.controls = false; video.currentTime = 0; });
+
+  // Carrossel
+  const casos = Array.from(trilho.children);
+  const pontos = document.getElementById("pontos");
+  casos.forEach((caso, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Ver item " + (i + 1));
+    b.addEventListener("click", () => irPara(i));
+    pontos.appendChild(b);
+  });
+  function irPara(i) {
+    const alvo = casos[Math.max(0, Math.min(casos.length - 1, i))];
+    trilho.scrollTo({ left: alvo.offsetLeft - (trilho.clientWidth - alvo.clientWidth) / 2, behavior: "smooth" });
+  }
+  function atual() {
+    const centro = trilho.scrollLeft + trilho.clientWidth / 2;
+    let melhor = 0, dist = Infinity;
+    casos.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - centro); if (d < dist) { dist = d; melhor = i; } });
+    return melhor;
+  }
+  function marcar() {
+    const i = atual();
+    Array.from(pontos.children).forEach((p, j) => p.classList.toggle("ativo", i === j));
+  }
+  trilho.addEventListener("scroll", () => requestAnimationFrame(marcar), { passive: true });
+  document.getElementById("ant").addEventListener("click", () => irPara(atual() - 1));
+  document.getElementById("prox").addEventListener("click", () => irPara(atual() + 1));
+  document.addEventListener("keydown", e => { if (e.key === "ArrowLeft") irPara(atual() - 1); if (e.key === "ArrowRight") irPara(atual() + 1); });
+  marcar();
+
+  // Animações ao rolar
+  const io = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll(".revelar").forEach(el => io.observe(el));
+
+  // Barra fixa no celular depois do topo
+  const barra = document.getElementById("barra");
+  const hero = document.querySelector(".hero");
+  function checarBarra() { barra.classList.toggle("visivel", hero.getBoundingClientRect().bottom < 0); }
+  window.addEventListener("scroll", checarBarra, { passive: true });
+  checarBarra();
+}
+</script>
+</body>
+</html>
