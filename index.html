@@ -214,8 +214,9 @@
   .revelar { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
   .revelar.visto { opacity: 1; transform: none; }
 
+  .caso .info { min-height: 108px; display: flex; flex-direction: column; justify-content: center; }
   @media (min-width: 600px) {
-    .caso { flex-basis: 340px; }
+    .caso { flex-basis: calc((100% - 12px) / 2.15); }
     .video-box { max-width: 340px; }
   }
   @media (min-width: 860px) {
@@ -241,7 +242,7 @@
     .card .num { font-size: 34px; }
     .card h3 { font-size: 25px; margin: 18px 0 10px; }
     .card p { font-size: 15px; }
-    .caso { flex-basis: 340px; }
+    .caso { flex-basis: calc((100% - 36px) / 4); }
     .arraste { display: none; }
     .final { padding: 90px 0 110px; }
     .final .box { padding: 56px 28px; }
