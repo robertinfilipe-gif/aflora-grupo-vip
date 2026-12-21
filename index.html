@@ -213,7 +213,11 @@
     transform: translateY(110%); transition: transform .3s ease;
   }
   .barra.visivel { transform: none; }
-  .barra .btn { width: 100%; padding: 16px 20px; font-size: 14px; }
+  .barra-in { display: flex; gap: 10px; max-width: 560px; margin: 0 auto; }
+  .barra .btn { flex: 1; width: auto; padding: 16px 14px; font-size: 13px; white-space: nowrap; }
+  .barra .btn-mapa { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 16px; border: 1.5px solid var(--verde); border-radius: 999px; color: var(--verde); background: #fff; font-family: inherit; font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .barra .btn-mapa svg { width: 17px; height: 17px; }
+  @media (max-width: 360px) { .barra .btn-mapa span { display: none; } .barra .btn-mapa { padding: 0 14px; } }
 
   .revelar { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
   .revelar.visto { opacity: 1; transform: none; }
@@ -250,8 +254,8 @@
     .arraste { display: none; }
     .final { padding: 90px 0 110px; }
     .final .box { padding: 56px 28px; }
-    .barra { display: none; }
-    footer { padding-bottom: 40px; }
+    .barra .btn { font-size: 14px; }
+    footer { padding-bottom: 110px; }
   }
   @media (max-width: 420px) {
     .btn { padding: 18px 26px; font-size: 14px; letter-spacing: .1em; }
@@ -392,7 +396,13 @@ fbq('init', PIXEL_ID); fbq('track', 'PageView');
 </footer>
 
 <div class="barra" id="barra">
-  <a class="btn js-grupo" href="#cadastro">Quero entrar no grupo</a>
+  <div class="barra-in">
+    <a class="btn js-grupo" href="#cadastro">Quero entrar no grupo</a>
+    <a class="btn-mapa" href="https://www.google.com/maps/place/Aflora+Women%27s+Life/@-15.7411168,-47.7546898,17z/data=!3m1!4b1!4m6!3m5!1s0x935a175939783e79:0x75c10e8e1548fd27!8m2!3d-15.7411168!4d-47.7546898!16s%2Fg%2F11p2b1g_hd" target="_blank" rel="noopener" aria-label="Como chegar na Aflora (Google Maps)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span>Como chegar</span>
+    </a>
+  </div>
 </div>
 
 <div class="modal" id="cadastro" role="dialog" aria-modal="true" aria-labelledby="tituloForm">
