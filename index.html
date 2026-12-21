@@ -431,7 +431,7 @@ fbq('init', PIXEL_ID); fbq('track', 'PageView');
 
   // Formulário antes do grupo
   // Cole aqui a URL que recebe os cadastros (ex.: Google Apps Script). Vazia = não envia.
-  const URL_CADASTROS = "";
+  const URL_CADASTROS = "https://script.google.com/macros/s/AKfycbx4SOc9jQHtcJdP404aAzyTfma8BJVYjO0kHU2uhQ3BQq4PJyReglr_pT7HDJxaIhJS/exec";
   const modal = document.getElementById("cadastro");
   const abrir = e => { e.preventDefault(); modal.classList.add("aberto"); document.body.style.overflow = "hidden"; setTimeout(() => document.getElementById("nome").focus(), 50); };
   const fechar = () => { modal.classList.remove("aberto"); document.body.style.overflow = ""; };
