@@ -426,7 +426,7 @@ fbq('init', PIXEL_ID); fbq('track', 'PageView');
     ["assets/f7-amigas.jpg", "Motivar e ser motivada pelas amigas", "Network entre mulheres"]
   ];
   const trilho = document.getElementById("trilho");
-  trilho.innerHTML = itens.map(i => `<article class="caso"><img src="assets/${i[0]}" alt="${i[1]}" width="560" height="700" loading="lazy"><div class="info"><h3>${i[1]}</h3><div class="kg"><span><strong>${i[2]}</strong></span></div></div></article>`).join("");
+  trilho.innerHTML = itens.map(i => `<article class="caso"><img src="${i[0]}" alt="${i[1]}" width="560" height="700" loading="lazy"><div class="info"><h3>${i[1]}</h3><div class="kg"><span><strong>${i[2]}</strong></span></div></div></article>`).join("");
 
   // Formulário antes do grupo
   // Cole aqui a URL que recebe os cadastros (ex.: Google Apps Script). Vazia = não envia.
