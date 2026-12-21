@@ -461,12 +461,23 @@ fbq('init', PIXEL_ID); fbq('track', 'PageView');
     erro.textContent = "";
     const btn = document.getElementById("enviar");
     btn.disabled = true; btn.textContent = "Abrindo o grupo…";
-    const dados = { data: new Date().toLocaleString("pt-BR"), nome, telefone: tel.value, treina: treina.value, bairro: bairro.value, origem: location.search.slice(1) };
-    if (URL_CADASTROS) {
-      try { fetch(URL_CADASTROS, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(dados), keepalive: true }); } catch (x) {}
-    }
+    const q = new URLSearchParams(location.search);
+    const partes = [["Campanha", "utm_campaign"], ["Conjunto", "utm_term"], ["Anúncio", "utm_content"], ["Fonte", "utm_source"], ["Posição", "utm_medium"]]
+      .filter(x => q.get(x[1])).map(x => x[0] + ": " + q.get(x[1]));
+    const origem = partes.length ? partes.join(" | ") : (location.search.slice(1) || "Direto / orgânico");
+    const dados = { data: new Date().toLocaleString("pt-BR"), nome, telefone: tel.value, treina: treina.value, bairro: bairro.value, origem };
     if (typeof fbq === "function") fbq("track", "Lead");
-    setTimeout(() => { location.href = "/entrar"; }, 700);
+    let foi = false;
+    const seguir = () => { if (foi) return; foi = true; location.href = "/entrar"; };
+    setTimeout(seguir, 2500);
+    if (URL_CADASTROS) {
+      try {
+        const corpo = JSON.stringify(dados);
+        const envio = navigator.sendBeacon && navigator.sendBeacon(URL_CADASTROS, new Blob([corpo], { type: "text/plain" }));
+        if (envio) setTimeout(seguir, 600);
+        else fetch(URL_CADASTROS, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: corpo, keepalive: true }).finally(() => setTimeout(seguir, 200));
+      } catch (x) { setTimeout(seguir, 600); }
+    } else setTimeout(seguir, 600);
   });
 
   // Vídeo (placeholder)
