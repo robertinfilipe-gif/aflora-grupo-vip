@@ -176,6 +176,9 @@
   footer { border-top: 1px solid var(--linha); padding: 32px 0 calc(100px + env(safe-area-inset-bottom)); text-align: center; font-size: 12px; color: var(--texto-suave); }
   footer .logo { width: 160px; margin: 0 auto 16px; }
   footer p + p { margin-top: 8px; }
+  .insta { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 9px 16px; border: 1px solid var(--linha); border-radius: 999px; color: var(--verde); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-decoration: none; transition: background .2s, color .2s; }
+  .insta svg { width: 18px; height: 18px; }
+  .insta:hover { background: var(--verde); color: #fff; }
 
   /* Formulário (modal) */
   .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: flex-end; justify-content: center; background: rgba(35,40,25,.55); backdrop-filter: blur(4px); }
@@ -372,6 +375,10 @@ fbq('init', PIXEL_ID); fbq('track', 'PageView');
 <footer>
   <div class="wrap">
     <img class="logo" src="assets/logo.png" alt="Aflora Woman's Life" width="651" height="328">
+    <a class="insta" href="https://www.instagram.com/aflorawomanslife/" target="_blank" rel="noopener" aria-label="Instagram da Aflora">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @aflorawomanslife
+    </a>
     <p>Aflora Woman's Life · Condomínio Mansões Entre Lagos, DF</p>
     
   </div>
