@@ -492,7 +492,13 @@ fbq('init', PIXEL_ID); fbq('track', 'PageView');
       .filter(x => q.get(x[1])).map(x => x[0] + ": " + q.get(x[1]));
     const origem = partes.length ? partes.join(" | ") : (location.search.slice(1) || "Direto / orgânico");
     const dados = { data: new Date().toLocaleString("pt-BR"), nome, telefone: tel.value, treina: treina.value, bairro: bairro.value, origem };
-    if (typeof fbq === "function") fbq("track", "Lead");
+    // Lead: o Meta restringiu o evento Lead neste pixel (chega suprimido).
+    // CompleteRegistration é o evento que de fato chega e serve para otimizar a campanha.
+    if (typeof fbq === "function") {
+      const idEvento = "vip-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      fbq("track", "Lead", { content_name: "Grupo VIP Aflora" }, { eventID: idEvento + "-l" });
+      fbq("track", "CompleteRegistration", { content_name: "Grupo VIP Aflora" }, { eventID: idEvento + "-r" });
+    }
     let foi = false;
     const seguir = () => { if (foi) return; foi = true; location.href = "/entrar"; };
     setTimeout(seguir, 2500);
